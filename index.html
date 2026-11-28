@@ -801,7 +801,7 @@ const MS_DUR=8000; let msLast=performance.now();
 function msGo(box,i){ const n=+box.dataset.n; i=(i+n)%n; box.dataset.i=i; box._t=0;
   box.querySelectorAll('.ms-slide').forEach((el,k)=>{ el.classList.toggle('on',k===i); const im=el.querySelector('img'); im.style.transform='translateY(0)' });
   box.querySelectorAll('.ms-tab').forEach((el,k)=>{ el.classList.toggle('on',k===i); el.classList.toggle('done',k<i); el.querySelector('u').style.width=k<i?'100%':'0%' });
-  const t=box.querySelectorAll('.ms-tab')[i]; t&&t.scrollIntoView({block:'nearest',inline:'nearest'}); }
+  const t=box.querySelectorAll('.ms-tab')[i]; if(t){ const st=t.parentElement; st.scrollTo({left:t.offsetLeft-st.offsetLeft}) } }
 caseEl.addEventListener('click',e=>{ const t=e.target.closest('.ms-tab'); if(!t||!t.closest('.ms')) return; msGo(t.closest('.ms'),+t.dataset.t) });
 caseEl.addEventListener('pointerover',e=>{ const b=e.target.closest('.ms-stage'); if(b) b.parentNode._hold=true });
 caseEl.addEventListener('pointerout',e=>{ const b=e.target.closest('.ms-stage'); if(b&&!b.contains(e.relatedTarget)) b.parentNode._hold=false });
@@ -841,7 +841,7 @@ function bkGo(bk,p){ const n=+bk.dataset.n; p=Math.max(1,Math.min(n,p)); bk.data
   const img=bk.querySelector('.bk-img'); img.classList.add('fade');
   setTimeout(()=>{ img.src='br/b'+String(p).padStart(2,'0')+'.jpg'; img.alt='Samsara Samudra brochure, spread '+p; img.onload=()=>img.classList.remove('fade') },160);
   bk.querySelectorAll('.bk-th').forEach(t=>t.classList.toggle('on',+t.dataset.p===p));
-  const on=bk.querySelector('.bk-th.on'); on&&on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+  const on=bk.querySelector('.bk-th.on'); if(on){ const st=on.parentElement; st.scrollTo({left:on.offsetLeft-st.offsetLeft-(st.clientWidth-on.clientWidth)/2,behavior:'smooth'}) } /* scroll only the thumbnail strip, never the page */
   bk.querySelectorAll('.bk-tab').forEach(t=>{ const a=+t.dataset.a,b=+t.dataset.b, inn=p>=a&&p<=b; t.classList.toggle('on',inn);
     t.querySelector('u').style.width=p>b?'100%':inn?((p-a+1)/(b-a+1)*100)+'%':'0%' });
   bk.closest('.coll').querySelector('.bcount').textContent=String(p).padStart(2,'0')+' / '+n;
