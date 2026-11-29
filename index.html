@@ -44,13 +44,22 @@ a{color:inherit}
 
 /* intro: a loading bar, 0 to 100%, then the "&" slices and the page lifts */
 .intro{position:fixed;inset:0;z-index:80;background:var(--bg);cursor:pointer;padding:22px max(4vw,16px);
-  display:grid;grid-template-rows:auto 1fr auto;transition:transform .6s cubic-bezier(.76,0,.24,1)}
+  display:grid;grid-template-rows:auto 1fr auto;transition:transform 1s cubic-bezier(.76,0,.24,1)}
 .intro.out{transform:translateY(-100%)}
 .ld-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);letter-spacing:.02em}
 .ld-top b{font:600 12px Outfit,sans-serif;letter-spacing:.35em;color:var(--ink)}
-.ld-mark{align-self:center;justify-self:center;font:600 clamp(22px,3.2vw,40px)/1 Outfit,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:var(--ink)}
+.ld-mark{font:600 clamp(22px,3.2vw,40px)/1 Outfit,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:var(--ink)}
 .ld-mark .amp .b{transform:none;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
 .intro.slice .ld-mark .amp .b{transform:translateX(.07em)}
+.ld-mid{align-self:center;justify-self:center;display:grid;place-items:center}
+.ld-mid>*{grid-area:1/1}
+.ld-greet{font:400 clamp(44px,7vw,104px)/1.1 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--ink);white-space:nowrap;
+  transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .7s ease}
+.ld-greet.go{opacity:0;transform:translateY(-12px);filter:blur(5px);transition:opacity .4s ease-in,transform .4s ease-in,filter .4s ease-in}
+.ld-greet.come{opacity:0;transform:translateY(14px);filter:blur(6px);transition:none}
+.ld-mark{opacity:0;transform:translateY(10px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.intro.wm-on .ld-mark{opacity:1;transform:none}
+.intro.wm-on .ld-greet{opacity:0;transform:translateY(-14px);filter:blur(6px)}
 .ld-foot{display:grid;gap:14px}
 .ld-row{display:flex;justify-content:space-between;align-items:end}
 .ld-num{font:600 clamp(72px,15vw,220px)/.8 Outfit,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -460,7 +469,8 @@ footer .big .serif{color:var(--terra)}
 
 <div class="intro" id="intro" role="presentation" aria-hidden="true">
   <div class="ld-top"><b>ISSUE 01</b><span data-i="loading">Setting the table</span></div>
-  <div class="ld-mark">PROB<span class="amp"><span class="t">&amp;</span><span class="b">&amp;</span></span>ABLY</div>
+  <div class="ld-mid"><span class="ld-greet" id="greet">Welcome</span>
+    <div class="ld-mark">PROB<span class="amp"><span class="t">&amp;</span><span class="b">&amp;</span></span>ABLY</div></div>
   <div class="ld-foot">
     <div class="ld-row"><span class="skip" data-i="skip">click to skip</span><span class="ld-num"><span id="pct">0</span><small>%</small></span></div>
     <div class="ld-bar"><i id="bar"></i></div>
@@ -591,17 +601,25 @@ const intro = $('#intro');
 let timers = [];
 function endIntro(){ timers.forEach(clearTimeout); timers=[]; intro.classList.add('out');
   try{ sessionStorage.setItem('pa-intro','1') }catch(e){} }
+/* "welcome" in a few languages, one at a time, while the bar fills slowly */
+const GREET=['Welcome','Selamat datang','Bienvenue','ようこそ','Benvenuto'];
 function playIntro(){
-  intro.classList.remove('out','slice'); void intro.offsetWidth;
-  const pct=$('#pct'), bar=$('#bar'), t0=performance.now(), D=1500;
-  /* eased with two short holds, so it reads as loading, not a timer */
-  const ease=k=>{ const e=k<.5?2*k*k:1-((-2*k+2)**2)/2; return e<.38?e:e<.46?.38+(e-.38)*.25:e<.74?.40+(e-.46)*(.34/.28):e<.8?.74+(e-.74)*.3:.758+(e-.8)*(.242/.2) };
-  const tick=t=>{ const k=Math.min((t-t0)/D,1), v=k>=1?1:ease(k);
+  timers.forEach(clearTimeout); timers=[];
+  intro.classList.remove('out','slice','wm-on'); void intro.offsetWidth;
+  const pct=$('#pct'), bar=$('#bar'), g=$('#greet'), t0=performance.now();
+  const STEP=1000, D=GREET.length*STEP;           /* ~1s per word, then the wordmark */
+  g.className='ld-greet'; g.textContent=GREET[0];
+  GREET.forEach((w,i)=>{ if(!i) return;
+    timers.push(setTimeout(()=>g.classList.add('go'), i*STEP-420));
+    timers.push(setTimeout(()=>{ g.textContent=w; g.className='ld-greet come'; void g.offsetWidth; g.className='ld-greet' }, i*STEP)); });
+  const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+  const tick=t=>{ const k=Math.min((t-t0)/D,1), v=ease(k);
     pct.textContent=Math.round(v*100); bar.style.transform=`scaleX(${v})`;
     if(k<1&&!intro.classList.contains('out')) requestAnimationFrame(tick) };
   requestAnimationFrame(tick);
-  timers.push(setTimeout(()=>intro.classList.add('slice'), D+60));
-  timers.push(setTimeout(endIntro, D+480));
+  timers.push(setTimeout(()=>intro.classList.add('wm-on'), D));
+  timers.push(setTimeout(()=>intro.classList.add('slice'), D+900));
+  timers.push(setTimeout(endIntro, D+1700));
 }
 let seen=false; try{ seen=sessionStorage.getItem('pa-intro')==='1' }catch(e){}
 if(reduce||seen) intro.classList.add('out'); else playIntro();
