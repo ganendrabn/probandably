@@ -42,21 +42,22 @@ a{color:inherit}
 .amp .t{display:block;clip-path:inset(0 0 52% 0)}
 .amp .b{position:absolute;inset:0;clip-path:inset(48% 0 0 0);transform:translateX(.07em);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 
-/* intro: the wordmark fills up like liquid, then the "&" slices */
-.intro{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;cursor:pointer;
-  transition:transform .6s cubic-bezier(.76,0,.24,1)}
+/* intro: a loading bar, 0 to 100%, then the "&" slices and the page lifts */
+.intro{position:fixed;inset:0;z-index:80;background:var(--bg);cursor:pointer;padding:22px max(4vw,16px);
+  display:grid;grid-template-rows:auto 1fr auto;transition:transform .6s cubic-bezier(.76,0,.24,1)}
 .intro.out{transform:translateY(-100%)}
-.iw{position:relative;font:600 min(10vw,150px)/1.25 Outfit,sans-serif;letter-spacing:.12em;white-space:nowrap;margin-right:-.12em}
-.iw .base{color:var(--ink);opacity:.1}
-.iw .fillw{position:absolute;inset:0;color:var(--ink);
-  -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400' preserveAspectRatio='none'><path d='M0 200 Q60 182 120 200 T240 200 V400 H0Z' fill='black'/></svg>") repeat-x;mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='400' viewBox='0 0 240 400' preserveAspectRatio='none'><path d='M0 200 Q60 182 120 200 T240 200 V400 H0Z' fill='black'/></svg>") repeat-x;
-  -webkit-mask-size:240px 200%;mask-size:240px 200%;-webkit-mask-position:0 0%;mask-position:0 0%}
-.intro.fill .fillw{animation:fillup 1.35s cubic-bezier(.5,.05,.35,1) forwards}
-@keyframes fillup{to{-webkit-mask-position:-720px 100%;mask-position:-720px 100%}}
-.iw .amp .b{transform:none}
-.intro.slice .iw .fillw .amp .b{transform:translateX(.07em)}
-.intro .pct{position:absolute;right:max(4vw,16px);bottom:22px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
-.intro .skip{position:absolute;left:max(4vw,16px);bottom:22px;font-size:13px;color:var(--mute)}
+.ld-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.ld-top b{font:600 12px Outfit,sans-serif;letter-spacing:.35em;color:var(--ink)}
+.ld-mark{align-self:center;justify-self:center;font:600 clamp(22px,3.2vw,40px)/1 Outfit,sans-serif;letter-spacing:.3em;margin-right:-.3em;color:var(--ink)}
+.ld-mark .amp .b{transform:none;transition:transform .35s cubic-bezier(.3,.7,.2,1)}
+.intro.slice .ld-mark .amp .b{transform:translateX(.07em)}
+.ld-foot{display:grid;gap:14px}
+.ld-row{display:flex;justify-content:space-between;align-items:end}
+.ld-num{font:600 clamp(72px,15vw,220px)/.8 Outfit,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ld-num small{font-size:.32em;letter-spacing:0;margin-left:.08em;color:var(--terra);vertical-align:top}
+.ld-bar{position:relative;height:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);border-radius:3px;overflow:hidden}
+.ld-bar i{position:absolute;inset:0;background:var(--terra);transform-origin:left;transform:scaleX(0);border-radius:3px}
+.intro .skip{font-size:13px;color:var(--mute);padding-bottom:6px}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px max(3vw,14px)}
@@ -458,8 +459,12 @@ footer .big .serif{color:var(--terra)}
 <div class="toast" id="toast" role="status"></div><div class="grain" aria-hidden="true"></div><div class="grain i2" aria-hidden="true"></div><div class="grain t" aria-hidden="true"></div><div class="grain t2" aria-hidden="true"></div>
 
 <div class="intro" id="intro" role="presentation" aria-hidden="true">
-  <div class="iw"><span class="base">PROB&amp;ABLY</span><span class="fillw">PROB<span class="amp"><span class="t">&amp;</span><span class="b">&amp;</span></span>ABLY</span></div>
-  <span class="skip" data-i="skip">click to skip</span><span class="pct" id="pct">0%</span>
+  <div class="ld-top"><b>ISSUE 01</b><span data-i="loading">Setting the table</span></div>
+  <div class="ld-mark">PROB<span class="amp"><span class="t">&amp;</span><span class="b">&amp;</span></span>ABLY</div>
+  <div class="ld-foot">
+    <div class="ld-row"><span class="skip" data-i="skip">click to skip</span><span class="ld-num"><span id="pct">0</span><small>%</small></span></div>
+    <div class="ld-bar"><i id="bar"></i></div>
+  </div>
 </div>
 
 <header>
@@ -587,12 +592,16 @@ let timers = [];
 function endIntro(){ timers.forEach(clearTimeout); timers=[]; intro.classList.add('out');
   try{ sessionStorage.setItem('pa-intro','1') }catch(e){} }
 function playIntro(){
-  intro.classList.remove('out','fill','slice'); void intro.offsetWidth; intro.classList.add('fill');
-  const pct=$('#pct'), t0=performance.now(), D=1350;
-  const count=t=>{ const k=Math.min((t-t0)/D,1), e=k<.5?2*k*k:1-((-2*k+2)**2)/2; pct.textContent=Math.round(e*100)+'%'; if(k<1&&!intro.classList.contains('out')) requestAnimationFrame(count) };
-  requestAnimationFrame(count);
-  timers.push(setTimeout(()=>intro.classList.add('slice'), D+80));
-  timers.push(setTimeout(endIntro, D+520));
+  intro.classList.remove('out','slice'); void intro.offsetWidth;
+  const pct=$('#pct'), bar=$('#bar'), t0=performance.now(), D=1500;
+  /* eased with two short holds, so it reads as loading, not a timer */
+  const ease=k=>{ const e=k<.5?2*k*k:1-((-2*k+2)**2)/2; return e<.38?e:e<.46?.38+(e-.38)*.25:e<.74?.40+(e-.46)*(.34/.28):e<.8?.74+(e-.74)*.3:.758+(e-.8)*(.242/.2) };
+  const tick=t=>{ const k=Math.min((t-t0)/D,1), v=k>=1?1:ease(k);
+    pct.textContent=Math.round(v*100); bar.style.transform=`scaleX(${v})`;
+    if(k<1&&!intro.classList.contains('out')) requestAnimationFrame(tick) };
+  requestAnimationFrame(tick);
+  timers.push(setTimeout(()=>intro.classList.add('slice'), D+60));
+  timers.push(setTimeout(endIntro, D+480));
 }
 let seen=false; try{ seen=sessionStorage.getItem('pa-intro')==='1' }catch(e){}
 if(reduce||seen) intro.classList.add('out'); else playIntro();
@@ -972,7 +981,7 @@ document.querySelectorAll('a[data-mail]').forEach(a=>a.addEventListener('click',
 /* language: EN / ID (homepage + navigation; case studies stay EN for now) */
 const T={id:{home:'Beranda',about:'Tentang',work:'Karya',contact:'Kontak',status:'Terima probs',skip:'klik untuk lewati',
   day:'Marketer luxury di siang hari.',night:'Kreatif santai di malam hari.',in:'Sekarang di Bali',ednote:'Catatan editor',
-  recent:'Karya terbaru',all:'Semua karya →',got:'Punya prob?',hello:'Sapa aja.',time:'Waktu lokal',kit:'Perangkat',more:'Kenalan lebih jauh',replay:'Putar ulang intro',ab_h1a:"Satu orang,",ab_h1b:"dua shift.",ab_lede:"Prob & Ably adalah studio editorial satu orang, dijalankan dari Bali. Siang hari, aku memasarkan hospitality luxury. Malam hari, aku bikin hal-hal yang nggak diminta siapa-siapa, kayak website ini.",ab_based:"Berbasis di",ab_basedv:"Bali, sebelumnya Jakarta",ab_focus:"Fokus",ab_focusv:"Hotel, restoran, bar, yacht",ab_lang:"Bahasa kerja",ab_langv:"Inggris & Indonesia",ab_now:"Sekarang",ab_story:"Ceritanya",ab_p1:"Kebanyakan kerjaanku ada di tempat-tempat yang produknya justru detail: hotel, restoran, bar koktail, dan belakangan, yacht.",ab_p2:"Aku belajar di Jakarta, bareng Plataran dan keluarga Syah Establishments. Sekarang aku di Bali, pegang digital untuk beberapa yacht phinisi, sambil tetap jagain sebuah bar di Senopati dari seberang laut.",ab_p3:"Hal yang terus aku pelajari ulang: brief jarang jadi masalah yang sebenarnya. Booking sepi itu cuma gejala. Jadi aku mulai dengan cari prob yang sebenarnya, lalu bangun satu sistem untuk menanganinya, bukan tumpukan post yang lepas-lepas.",ab_two:"Dua",ab_shifts:"shift",ab_day:"Siang",ab_night:"Malam",ab_capday:"Marketer luxury.",ab_capnight:"Kreatif santai.",d1:"Strategi",d1p:"Positioning, rencana launching, dan satu alasan kenapa orang harus booking.",d2:"Sosial",d2p:"Content pillar, art direction, dan caption. Feed sebagai ruang tamu.",d3:"Iklan",d3p:"Campaign Meta dan Google yang dibangun untuk booking, bukan likes.",d4:"Email",d4p:"Newsletter bulanan, database yang bersih, dan kolateral yang beneran dipakai tim sales.",d5:"Web",d5p:"Website yang cepat dan bilang satu hal dengan jelas.",n1:"Motion",n1p:"Reel pelan berbasis tipografi untuk @probandably.",n2:"Kode",n2p:"Website ini, dibangun dari nol, satu bug demi satu bug.",n3:"Tipografi",n3p:"Eksperimen layout dan huruf yang mungkin nggak pernah rilis.",n4:"Side quest",n4p:"Proyek kecil buat teman, kebanyakan buat seru-seruan.",ab_rooms:"Brand yang pernah kupegang",ab_kit:"Perangkat lengkap",r_group:"Grup hospitality",r_hotel:"Hotel",r_rest:"Restoran",r_bar:"Bar koktail",r_yacht:"Yacht",kg_plan:"Rencana",kg_social:"Sosial & iklan",kg_design:"Desain & motion",kg_web:"Email & web"}};
+  recent:'Karya terbaru',all:'Semua karya →',got:'Punya prob?',hello:'Sapa aja.',time:'Waktu lokal',kit:'Perangkat',loading:'Menyiapkan meja',more:'Kenalan lebih jauh',replay:'Putar ulang intro',ab_h1a:"Satu orang,",ab_h1b:"dua shift.",ab_lede:"Prob & Ably adalah studio editorial satu orang, dijalankan dari Bali. Siang hari, aku memasarkan hospitality luxury. Malam hari, aku bikin hal-hal yang nggak diminta siapa-siapa, kayak website ini.",ab_based:"Berbasis di",ab_basedv:"Bali, sebelumnya Jakarta",ab_focus:"Fokus",ab_focusv:"Hotel, restoran, bar, yacht",ab_lang:"Bahasa kerja",ab_langv:"Inggris & Indonesia",ab_now:"Sekarang",ab_story:"Ceritanya",ab_p1:"Kebanyakan kerjaanku ada di tempat-tempat yang produknya justru detail: hotel, restoran, bar koktail, dan belakangan, yacht.",ab_p2:"Aku belajar di Jakarta, bareng Plataran dan keluarga Syah Establishments. Sekarang aku di Bali, pegang digital untuk beberapa yacht phinisi, sambil tetap jagain sebuah bar di Senopati dari seberang laut.",ab_p3:"Hal yang terus aku pelajari ulang: brief jarang jadi masalah yang sebenarnya. Booking sepi itu cuma gejala. Jadi aku mulai dengan cari prob yang sebenarnya, lalu bangun satu sistem untuk menanganinya, bukan tumpukan post yang lepas-lepas.",ab_two:"Dua",ab_shifts:"shift",ab_day:"Siang",ab_night:"Malam",ab_capday:"Marketer luxury.",ab_capnight:"Kreatif santai.",d1:"Strategi",d1p:"Positioning, rencana launching, dan satu alasan kenapa orang harus booking.",d2:"Sosial",d2p:"Content pillar, art direction, dan caption. Feed sebagai ruang tamu.",d3:"Iklan",d3p:"Campaign Meta dan Google yang dibangun untuk booking, bukan likes.",d4:"Email",d4p:"Newsletter bulanan, database yang bersih, dan kolateral yang beneran dipakai tim sales.",d5:"Web",d5p:"Website yang cepat dan bilang satu hal dengan jelas.",n1:"Motion",n1p:"Reel pelan berbasis tipografi untuk @probandably.",n2:"Kode",n2p:"Website ini, dibangun dari nol, satu bug demi satu bug.",n3:"Tipografi",n3p:"Eksperimen layout dan huruf yang mungkin nggak pernah rilis.",n4:"Side quest",n4p:"Proyek kecil buat teman, kebanyakan buat seru-seruan.",ab_rooms:"Brand yang pernah kupegang",ab_kit:"Perangkat lengkap",r_group:"Grup hospitality",r_hotel:"Hotel",r_rest:"Restoran",r_bar:"Bar koktail",r_yacht:"Yacht",kg_plan:"Rencana",kg_social:"Sosial & iklan",kg_design:"Desain & motion",kg_web:"Email & web"}};
 const EN={}; document.querySelectorAll('[data-i]').forEach(el=>EN[el.dataset.i]=el.textContent);
 EN.ab_capnight='Unserious creative.';
 let LANG='en';
