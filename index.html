@@ -493,7 +493,7 @@ footer .big .serif{color:var(--terra)}
     <i class="dot" aria-hidden="true"></i></nav>
   <div class="hr">
     <button class="theme glass" id="theme" type="button" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button>
-    <div class="lang glass" role="group" aria-label="Language"><span class="lh" aria-hidden="true"></span><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="id" aria-pressed="false">ID</button></div>
+    
   <a class="status glass" href="mailto:hello@probandably.com?subject=A%20prob%20for%20Prob%20%26%20Ably" data-mail="hello@probandably.com"><i aria-hidden="true"></i><span data-i="status">Taking on probs</span><b aria-hidden="true">&nbsp;→</b></a>
   </div>
 </header>
@@ -1107,7 +1107,8 @@ themeBtn.addEventListener('click',()=>{ const r=document.documentElement, next=i
   clearTimeout(themeBtn._t); themeBtn._t=setTimeout(()=>r.classList.remove('theming'),500) });
 sysDark.addEventListener('change',syncTheme); syncTheme();
 
-try{ const saved=localStorage.getItem('pa-lang'); if(saved&&saved!=='en') setLang(saved) }catch(e){}
+/* English only: the EN/ID switch was removed; the Indonesian copy stays in the code in case it comes back */
+try{ localStorage.removeItem('pa-lang') }catch(e){}
 
 /* press blink on text buttons */
 document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.lang button,.theme,.status,nav a,.back,.reel-foot a,.work-head a,.c-next b,.foot a,.foot button,.mark'); if(!b) return;
