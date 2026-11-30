@@ -15,12 +15,12 @@
 <link rel="preload" href="fonts/intro-thin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@1&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: editorial, calm, dry humour — the work talks, the site stays quiet
    IDEA: a printed magazine issue — cover, editor's note, contents, back page
    PICTURE: the giant PROB&ABLY wordmark with a sliced terracotta "&" as the cover
-   COLOUR and TYPE: cream #EFECE8 + ink #111 + terracotta accent; Outfit / Inter / Instrument Serif italic
+   COLOUR and TYPE: cream #EFECE8 + ink #111 + terracotta accent; Outfit / Inter
    LAYOUT: intro (≤2s) → cover wordmark → note that resolves from grain on scroll → 4 recent works → back page */
 :root{color-scheme:light dark;
   --bg:light-dark(#EFECE8,#111111);--ink:light-dark(#111111,#EFECE8);
@@ -34,7 +34,7 @@
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.serif{font-family:Outfit,sans-serif;font-style:normal;font-weight:inherit;letter-spacing:-.02em}
 
 /* grain: ink + terracotta specks; a second layer of each fades in and out so it shimmers, never blinks */
 .grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:var(--grain-op);
@@ -153,7 +153,7 @@ html{overflow-x:clip}
 .note p{margin:0;font:600 clamp(28px,4.6vw,58px)/1.08 Outfit,sans-serif;text-wrap:balance}
 .note .w{display:inline-block;opacity:.12;filter:blur(5px);transition:opacity .45s,filter .45s}
 .note .w.on{opacity:1;filter:none}
-.note .w.serif{font-weight:400;color:var(--terra)}
+.note .w.serif{color:var(--terra)}
 
 /* work */
 .work-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;max-width:1240px;margin:0 auto 28px;flex-wrap:wrap}
@@ -204,7 +204,7 @@ html{overflow-x:clip}
 .reel{position:relative;height:calc(var(--n,4) * 70vh + 100vh)}
 .reel-stick{position:sticky;top:0;height:100vh;overflow:hidden}
 .reel-title{position:absolute;left:0;right:0;top:var(--tt,88px);margin:0;text-align:center;font:600 var(--fs,20vw)/.78 Outfit,sans-serif;letter-spacing:-.02em;white-space:nowrap}
-.reel-title .serif{font-weight:400;letter-spacing:-.04em}
+.reel-title .serif{color:var(--terra);letter-spacing:inherit}
 .stage{position:absolute;inset:0;perspective:1500px;perspective-origin:50% var(--ry,57%)}
 .ring{position:absolute;left:50%;top:var(--ry,57%);width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .rc{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;display:block;text-decoration:none;cursor:pointer}
@@ -249,7 +249,7 @@ html{overflow-x:clip}
 .c-head{padding:clamp(16px,3vw,40px) 0 clamp(20px,3vw,36px)}
 .c-kicker{font-size:14px;color:var(--mute);margin-bottom:14px}
 .c-head h1{margin:0;font:600 clamp(56px,11vw,150px)/.9 Outfit,sans-serif;letter-spacing:-.01em}
-.c-sub{margin:18px 0 0;font:400 clamp(24px,3vw,36px)/1.15 "Instrument Serif",Georgia,serif;font-style:italic;color:var(--mute);max-width:24ch}
+.c-sub{margin:18px 0 0;font:400 clamp(22px,2.6vw,32px)/1.2 Outfit,sans-serif;letter-spacing:-.01em;color:var(--mute);max-width:24ch}
 .c-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px}
 .c-meta small{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .c-meta .tools{padding:0}
@@ -276,7 +276,7 @@ html{overflow-x:clip}
 .shot.ph figcaption{text-align:left;position:absolute;left:12px;bottom:12px;right:12px;font-size:13px;color:#EFECE8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media(pointer:fine){.shot.ph:hover img{transform:scale(1.03)}}
 @media(max-width:600px){.shots{grid-template-columns:1fr}.shot{aspect-ratio:4/3}.shot.ph.tall{grid-row:auto;aspect-ratio:4/5}}
-.c-pull{margin:0;padding:clamp(40px,7vw,100px) 0;font:400 clamp(32px,5vw,64px)/1.08 "Instrument Serif",Georgia,serif;font-style:italic;max-width:20ch;text-wrap:balance}
+.c-pull{margin:0;padding:clamp(40px,7vw,100px) 0;font:600 clamp(30px,4.4vw,58px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
 .c-pull::before{content:"";display:block;width:40px;height:3px;background:var(--terra);margin-bottom:24px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
 .slot{border:1px dashed var(--mute);border-radius:6px;padding:16px;color:var(--mute);font-size:14px}
@@ -344,7 +344,7 @@ html{overflow-x:clip}
 .lb-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:24px;cursor:pointer}
 @media(max-width:700px){.lb-in{grid-template-columns:1fr}.lb-in img{max-height:50vh}}
 .quotes{display:grid;gap:18px}
-.quotes p{margin:0!important;font:400 clamp(22px,2.4vw,30px)/1.25 "Instrument Serif",Georgia,serif!important;font-style:italic;padding-left:16px;border-left:3px solid var(--terra)}
+.quotes p{margin:0!important;font:400 clamp(20px,2.1vw,26px)/1.3 Outfit,sans-serif!important;padding-left:16px;border-left:3px solid var(--terra)}
 
 
 /* newsletter slider */
@@ -426,7 +426,7 @@ footer .big .serif{color:var(--terra)}
 .ab-hero{padding:clamp(120px,16vw,200px) max(5vw,16px) clamp(40px,6vw,72px);max-width:1240px;margin:0 auto}
 .ab-hero .kicker{font-size:14px;color:var(--mute);margin-bottom:22px}
 .ab-h1{margin:0;font:600 clamp(56px,10.5vw,168px)/.9 Outfit,sans-serif;letter-spacing:-.045em}
-.ab-h1 .serif{display:block;color:var(--terra);letter-spacing:-.02em;padding-left:.12em}
+.ab-h1 .serif{display:block;color:var(--terra);letter-spacing:inherit}
 .ab-lede{margin:clamp(28px,4vw,48px) 0 0 auto;max-width:34ch;font-size:clamp(19px,1.8vw,24px);line-height:1.45}
 .ab-in{padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}
 .ab-meta{grid-template-columns:repeat(4,minmax(0,1fr))}
