@@ -282,10 +282,21 @@ html{overflow-x:clip}
 .slot{border:1px dashed var(--mute);border-radius:6px;padding:16px;color:var(--mute);font-size:14px}
 .slot b{display:block;font:600 34px/1 Outfit,sans-serif;color:var(--ink);margin-bottom:8px}
 @media(max-width:600px){.slots{grid-template-columns:1fr}}
-.c-next{display:block;text-decoration:none;padding:clamp(48px,8vw,110px) 0;border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px)}
-.c-next small{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
-.c-next b{font:600 clamp(40px,7vw,96px)/1 Outfit,sans-serif;transition:color .3s}
-.c-next:hover b,.c-next:focus-visible b{color:var(--terra)}
+.c-next{display:block;text-decoration:none;color:inherit;padding:clamp(40px,6vw,80px) 0 clamp(48px,8vw,100px);border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px)}
+.c-next-k{display:block;font-size:14px;color:var(--mute);margin-bottom:16px}
+.nx-card{position:relative;display:block;aspect-ratio:21/9;border-radius:18px;overflow:hidden;background:#111;isolation:isolate}
+.nx-img{position:absolute;inset:0;display:block}
+.nx-img img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.nx-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.08) 60%)}
+.nx-txt{position:absolute;left:clamp(18px,3vw,36px);right:90px;bottom:clamp(18px,3vw,34px);display:grid;gap:6px;color:#EFECE8}
+.nx-tag{font-size:13px;opacity:.8}
+.nx-txt b{font:600 clamp(32px,5.4vw,76px)/1 Outfit,sans-serif;letter-spacing:-.03em}
+.nx-d{font-size:clamp(14px,1.3vw,17px);opacity:.85}
+.nx-go{position:absolute;right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,34px);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:#EFECE8;color:#111;font-size:22px;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.c-next:hover .nx-img img,.c-next:focus-visible .nx-img img{transform:scale(1.07)}
+.c-next:hover .nx-go,.c-next:focus-visible .nx-go{background:var(--terra);color:#EFECE8;transform:translateX(4px) rotate(-8deg)}
+@media(max-width:700px){.nx-card{aspect-ratio:4/5}.nx-go{width:44px;height:44px}}
 
 
 /* newsletter showcase */
@@ -890,7 +901,10 @@ function renderCase(slug){
   <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.part2.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
   ${mailsHTML(c.part2.mails,c.part2.mailsTitle||'Kayra Phinisi: the issues')}
   <section class="c-sec"><h2>${L.result}</h2><div><p>${c.part2.result}</p>${statHTML(c.part2.stats,1,c.part2.note)}<p class="c-nextstep">${c.part2.next}</p></div></section>`:''}
-  <a class="c-next" href="#case-${nx.s}"><small>${L.next}</small><b>${nx.t}&nbsp;→</b></a></div>`;
+  <a class="c-next" href="#case-${nx.s}"><small class="c-next-k">${L.next}</small>
+    <span class="nx-card"><span class="nx-img ${nx.c}" aria-hidden="true">${nx.h}</span><span class="nx-scrim"></span>
+      <span class="nx-txt"><span class="nx-tag">${LANG==='id'?nx.ki:nx.k}</span><b>${nx.t}</b><span class="nx-d">${LANG==='id'?nx.di:nx.d}</span></span>
+      <span class="nx-go" aria-hidden="true">→</span></span></a></div>`;
 }
 /* result stat slider */
 caseEl.addEventListener('click',e=>{ const b=e.target.closest('.sprev,.snext'); if(!b||!window.__stats) return;
@@ -1111,7 +1125,7 @@ sysDark.addEventListener('change',syncTheme); syncTheme();
 try{ localStorage.removeItem('pa-lang') }catch(e){}
 
 /* press blink on text buttons */
-document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.lang button,.theme,.status,nav a,.back,.reel-foot a,.work-head a,.c-next b,.foot a,.foot button,.mark'); if(!b) return;
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.lang button,.theme,.status,nav a,.back,.reel-foot a,.work-head a,.c-next,.foot a,.foot button,.mark'); if(!b) return;
   b.classList.remove('blink'); void b.offsetWidth; b.classList.add('blink') });
 
 /* scroll: cover drifts, note resolves */
