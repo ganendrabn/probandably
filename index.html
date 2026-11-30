@@ -258,11 +258,18 @@ html{overflow-x:clip}
 .c-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);padding:clamp(36px,6vw,80px) 0;border-top:1px solid var(--line)}
 .c-sec h2{margin:0;font:600 clamp(28px,3vw,40px)/1.05 Outfit,sans-serif;position:sticky;top:96px;align-self:start}
 .c-sec p{margin:0 0 1em;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:60ch}
-.steps{display:grid;gap:22px}
-.steps div{display:grid;gap:4px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.steps div:last-child{border:0;padding:0}
-.steps b{font:600 20px/1.25 Outfit,sans-serif}
-.steps span{color:var(--mute);font-size:17px;max-width:60ch}
+/* the prob: first line reads as a headline */
+.prob .lead{font:500 clamp(26px,3vw,40px)/1.15 Outfit,sans-serif;letter-spacing:-.02em;max-width:22ch;margin-bottom:.7em}
+/* the approach: a vertical timeline, dots in terracotta */
+.steps{position:relative;display:grid;gap:clamp(26px,3vw,40px);padding-left:44px}
+.steps::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.steps div{position:relative;display:grid;gap:6px}
+.steps div::before{content:"";position:absolute;left:-44px;top:3px;width:23px;height:23px;border-radius:50%;background:var(--bg);border:1px solid var(--terra);box-sizing:border-box}
+.steps div::after{content:"";position:absolute;left:-37px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--terra);transform:scale(0);transition:transform .5s cubic-bezier(.2,.8,.2,1) .15s}
+.steps div.seen::after{transform:scale(1)}
+.steps i{font-style:normal;font-size:13px;color:var(--terra);letter-spacing:.04em}
+.steps b{font:600 clamp(20px,1.9vw,26px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
+.steps span{color:var(--mute);font-size:17px;line-height:1.55;max-width:58ch}
 @media(max-width:700px){.c-sec{grid-template-columns:1fr}.c-sec h2{position:static}}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);padding-bottom:clamp(24px,4vw,48px)}
 .shot{aspect-ratio:4/5;background:var(--card);border-radius:6px;display:grid;place-items:center;padding:20px;text-align:center;font-size:14px;color:var(--mute)}
@@ -701,10 +708,10 @@ const TEMPLATE={client:'Client name',role:'Your role',year:'2026',
   shots:['Hero detail','Process or before','Close-up','In use, in the wild']};
 const CASES={
   'golden-grain':{client:'The Gunawarman',role:'Concept: campaign idea and outline. Production was directed by the team after I left.',year:'2025',
-    prob:['Everyone in Indonesia has eaten nasi goreng more times than they can count.','The ask was to make The Gunawarman’s version the dish people think of when they think of the hotel.'],
-    steps:[['An opening film and three episodes','I outlined the series: one film to open it, then three episodes, each led by a chef.'],
-      ['A face people already follow','I suggested bringing in Iyas Lawrence, so the series felt like a conversation instead of a hotel ad.'],
-      ['One dish for the whole hotel','If the nasi goreng is this good, the rest of the hotel probably is too.']],
+    prob:['Everyone has a nasi goreng they swear by. It’s almost never from a hotel.','The ask was to change that for The Gunawarman: make its version the dish people connect to the hotel.'],
+    steps:[['Make it a series','One opening film, then three episodes, each led by a chef. An ad gets scrolled past. A series gets followed.'],
+      ['Bring a familiar face','I proposed Iyas Lawrence as the host, so it played like a conversation people already wanted to hear.'],
+      ['Let one dish speak for the hotel','If this much care goes into the nasi goreng, guests assume the rest of the hotel gets it too.']],
     pull:'Everyone knows nasi goreng. That’s the point.',
     result:'Add the outcome here: what changed for the dish, the restaurant or the hotel.',
     slots:['e.g. views across the series','e.g. orders of the dish','e.g. reach or saves'],
@@ -712,18 +719,18 @@ const CASES={
     filmTitle:'The episodes',filmCredit:'Film by Samali Brothers. Creative and production by the hotel’s team; my part was the campaign concept.',
     shots:[]},
   kafetaria:{client:'Kafetaria, Syah Establishments',role:'Strategic Marketing Lead: launch plan, paid media, PR, KOLs, budget, opening day',year:'2025',
-    prob:['A new restaurant nobody had heard of yet.','It needed people talking before the opening, a full room on the day, and a reason to come back the week after.'],
-    steps:[['Before opening','Set the positioning and the story, planned the content calendar, built the audience, and split the budget between online and on the ground.'],
-      ['Opening','Ran Meta Ads and the launch content, handled media, KOLs and invitations, and planned what guests went through on the day itself.'],
-      ['After','Kept posting once the doors were open, gave first-timers a reason to return, and adjusted the plan based on what was working.']],
+    prob:['A new restaurant, and nobody knew it existed.','Three jobs: get people talking before the doors opened, fill the room on opening day, and give them a reason to come back.'],
+    steps:[['Before opening','Positioning and the launch story came first. Then the content calendar, an audience to talk to, and a budget split between online and on the ground.'],
+      ['Opening day','Meta Ads and launch content went live. Media, KOLs and invitations were handled, and the guest’s day was planned from arrival on.'],
+      ['After','The posts kept going once the doors were open, first-timers got a reason to return, and the plan shifted toward whatever the numbers said was working.']],
     pull:'Opening day is only the halfway point.',
     result:'Add the outcome here: opening-day turnout, repeat visits, ad performance.',
     slots:['e.g. opening-day covers','e.g. repeat-visit rate','e.g. cost per result on Meta'],
     film:{src:'vid/kafetaria-film.mp4',poster:'vid/kafetaria-film.jpg',cap:'The grand opening film, 74 seconds. Sound on.'},
     shots:[['kaf/run.jpg','Grand opening: a run community starts from the front steps','tall'],['kaf/interior.jpg','The room, before the rush'],['kaf/night.jpg','Grand opening night, full house']]},
   'samsara-samudra':{client:'Samsara Samudra, via YMA Yachting',role:'Newsletter strategy, copy, design and list hygiene. Copy and direction for the sales collateral',year:'2026',
-    prob:['Samsara Samudra needed a monthly newsletter that pushes bookings: private charters and shared voyages, sold to an international audience.',
-      'The database came from another team. The first send in August hit a wall: 17.4% of addresses hard-bounced, and only 71% of emails were delivered at all.'],
+    prob:['The emails weren’t reaching anyone.',
+      'Samsara Samudra needed a monthly newsletter to sell private charters and shared voyages to an international list. The list came from another team, and the first send in August hit a wall: 17.4% of addresses hard-bounced, and only 71% of emails arrived.'],
     steps:[['Clean the list first','After the August send, checked the hard bounces and filtered the database before the next campaign. Good copy can’t sell to an inbox that doesn’t exist.'],
       ['One look, every month','Same layout, colours and type each time, so you know it’s Samsara before you read a word. Cream for the story, deep green for the details.'],
       ['One reason to book per issue','Each email is about one thing: a free fifth night, Raja Ampat in February, or the 2027 season.'],
@@ -738,7 +745,7 @@ const CASES={
     note:'Brevo campaign reports, Aug–Nov 2026. Open rates include Apple Mail Privacy Protection opens.',
     next:'Next: suppress addresses that soft-bounce again and again (~14% per send), and give each email one main call to action instead of four.',
     part2:{title:'Kayra Phinisi: a small list, aimed well',
-      prob:'Kayra had the opposite problem. No dirty database, just a small one: 110 contacts for the first send in May.',
+      prob:'Kayra had the opposite problem: a clean list, but a tiny one. 110 contacts for the first send in May.',
       steps:[['Same system, its own palette','The Samsara structure, rebuilt in Kayra’s deep navy: one hero, one story, one offer per issue.'],
         ['Write to the people who asked','By November the send went to a list of 2027 leads, people who had already shown interest, instead of everyone on file.']],
       mails:[['kayra-time-well-spent','Nov 2026','Time Well Spent in Kayra Phinisi'],['kayra-next-passage','Dec 2026 · upcoming','The Next Passage'],['kayra-where-the-fun-really-begins','Aug 2026','Where the Fun Really Begins'],
@@ -750,7 +757,7 @@ const CASES={
     collateral:{chapters:[['Cover',1,3],['The yacht',4,10],['The suites',11,17],['The experience',18,26],['Destinations',27,32]],pages:32,facts:8},
     shots:[]},
   'tara':{client:'Tara Jakarta, Senopati',role:'Marketing strategy, then social media and digital (remote from Bali)',year:'Jan 2026 – now',
-    prob:['Tara was a new communal cocktail bar on Senopati, one of the busiest bar streets in Jakarta, and almost nobody knew it was there.','First people had to know it existed. Then the feed had to make them want to walk in.'],
+    prob:['A new bar on Jakarta’s busiest bar street, and almost nobody knew it was there.','Tara is a communal cocktail bar on Senopati. First people had to find it. Then the feed had to make them want to walk in.'],
     steps:[['Strategy first','I started as the marketing strategist: positioning (a modern Asian living room, a communal bar) and the content pillars for the feed.'],
       ['Photos that look like the room','Warm low light, the bar, the people, the drinks. Every post should look like a good night there.'],
       ['Captions like a host','Short and lowercase, written the way a host talks to regulars.'],
@@ -763,7 +770,7 @@ const CASES={
     note:'Starting count from January 2026; current count from the public profile, November 2026. The Threads post was a guest’s own, not paid or seeded.',
     shots:[]},
   'plataran-puncak':{client:'Plataran Indonesia',role:'Campaigns, PR, media and VIP invitations, and the soft opening itself',year:'2022–2024',
-    prob:['Plataran was opening a new place in Puncak.','People needed to hear about it, show up for the soft opening, and talk about it afterwards.'],
+    prob:['A new place in the mountains, and no reason yet to make the drive.','Plataran was opening in Puncak. People had to hear about it, come to the soft opening, and talk about it afterwards.'],
     steps:[['A first look','A film before launch showing the place, the mood, and what staying there feels like.'],
       ['Something to join','Media, VIPs, KOLs and the local community came to the soft opening as guests, and left with their own stories to tell.'],
       ['After the opening','Videos about the people behind Plataran and why they built it, to keep the campaign going.'],
@@ -878,6 +885,7 @@ function caseFor(slug){
   if(o.shotCaps) c.shots=en.shots.map((t,i)=>Array.isArray(t)?[t[0],o.shotCaps[i]??t[1],t[2]]:t);
   return c }
 
+const stepIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); stepIO.unobserve(e.target) } }),{rootMargin:'0px 0px -25% 0px'});
 function renderCase(slug){
   const i=work.findIndex(w=>w.s===slug), w=work[i], c=caseFor(slug), L=cu(), nx=work[(i+1)%work.length]; window.__stats=[c.stats||null,(c.part2&&c.part2.stats)||null]; window.__feed=c.feed||null;
   caseEl.innerHTML=`<div class="c-full in"><div class="cover ${w.c}" aria-hidden="true">${w.v?`<video src="${w.v}" poster="${w.v.replace('.mp4','.jpg')}" autoplay muted loop playsinline preload="auto"></video>`:w.h}</div><div class="c-scrim"></div>
@@ -886,8 +894,8 @@ function renderCase(slug){
   <div class="c-head"><p class="c-sub">${LANG==='id'?w.di:w.d}</p></div>
   <div class="c-meta"><div><small>${L.client}</small>${c.client}</div><div><small>${L.role}</small>${c.role}</div>
     <div><small>${L.year}</small>${c.year}</div><div><small>${L.tools}</small><div class="tools">${w.tools.length?w.tools.map(tool).join(''):`<span class="tool"><span>${L.confirm}</span></span>`}</div></div></div>
-  <section class="c-sec"><h2>${L.prob}</h2><div>${c.prob.map(t=>`<p>${t}</p>`).join('')}</div></section>
-  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  <section class="c-sec"><h2>${L.prob}</h2><div class="prob">${c.prob.map((t,j)=>`<p${j?'':' class="lead"'}>${t}</p>`).join('')}</div></section>
+  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
   ${c.mails?mailsHTML(c.mails,c.mailsTitle||L.issues):''}
   ${c.feed?feedHTML(c.feed):''}
   ${c.quotes?`<section class="c-sec"><h2>${L.captions}</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
@@ -897,14 +905,15 @@ function renderCase(slug){
   <blockquote class="c-pull">${c.pull}</blockquote>
   ${(c.stats||!/^Add the outcome/.test(c.result))?`<section class="c-sec"><h2>${L.result}</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>`:''}
   ${c.part2?`<section class="part2"><div class="p2-kick">${L.part2}</div><h2 class="p2-title">${c.part2.title}</h2></section>
-  <section class="c-sec"><h2>${L.prob}</h2><div><p>${c.part2.prob}</p></div></section>
-  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.part2.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  <section class="c-sec"><h2>${L.prob}</h2><div class="prob"><p class="lead">${c.part2.prob}</p></div></section>
+  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.part2.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
   ${mailsHTML(c.part2.mails,c.part2.mailsTitle||'Kayra Phinisi: the issues')}
   <section class="c-sec"><h2>${L.result}</h2><div><p>${c.part2.result}</p>${statHTML(c.part2.stats,1,c.part2.note)}<p class="c-nextstep">${c.part2.next}</p></div></section>`:''}
   <a class="c-next" href="#case-${nx.s}"><small class="c-next-k">${L.next}</small>
     <span class="nx-card"><span class="nx-img ${nx.c}" aria-hidden="true">${nx.h}</span><span class="nx-scrim"></span>
       <span class="nx-txt"><span class="nx-tag">${LANG==='id'?nx.ki:nx.k}</span><b>${nx.t}</b><span class="nx-d">${LANG==='id'?nx.di:nx.d}</span></span>
       <span class="nx-go" aria-hidden="true">→</span></span></a></div>`;
+  caseEl.querySelectorAll('.steps div').forEach(d=>stepIO.observe(d));
 }
 /* result stat slider */
 caseEl.addEventListener('click',e=>{ const b=e.target.closest('.sprev,.snext'); if(!b||!window.__stats) return;
