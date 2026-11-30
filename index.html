@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prob &amp; Ably</title>
+<meta name="description" content="Prob &amp; Ably: luxury hospitality marketing from Bali. Strategy, social, ads, email and web for hotels, restaurants, bars and yachts.">
+<meta property="og:title" content="Prob &amp; Ably">
+<meta property="og:description" content="Luxury marketer by day. Unserious creative by night. Based in Bali.">
+<meta property="og:image" content="https://probandably.ganendrabn.workers.dev/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFECE8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/intro-thin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,7 +267,8 @@ html{overflow-x:clip}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);padding-bottom:clamp(24px,4vw,48px)}
 .shot{aspect-ratio:4/5;background:var(--card);border-radius:6px;display:grid;place-items:center;padding:20px;text-align:center;font-size:14px;color:var(--mute)}
 .shot.wide{grid-column:1/-1;aspect-ratio:16/9}
-.film video{display:block;width:min(100%,380px);aspect-ratio:9/16;border-radius:14px;background:#111;object-fit:cover}
+.films{display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,24px)}.films figure{margin:0;width:min(100%,300px)}.films figure.wide{width:100%}
+.film video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#111;object-fit:cover}.films figure.wide video{aspect-ratio:16/9}
 .film-cap{font-size:14px!important;color:var(--mute);margin-top:12px!important}
 .shot.ph{margin:0;padding:0;display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background:var(--card)}
 .shot.ph.tall{grid-row:span 2;aspect-ratio:auto}
@@ -523,7 +532,6 @@ footer .big .serif{color:var(--terra)}
       <div class="work-head"><h2 data-i="recent">Recent work</h2><a href="#work" data-i="all">All work →</a></div>
       <div class="grid" id="grid"></div>
     </div>
-    <p class="sample band" style="padding-block:0 32px">Covers are placeholders. Swap in real photos.</p>
   </section>
 </div>
 <article id="case" class="case" hidden></article>
@@ -661,10 +669,10 @@ document.getElementById('kit').innerHTML=KIT.map(tool).join('').repeat(2);
 
 /* recent work (sample) */
 const work=[
-  {s:'golden-grain',t:'The Golden Grain',d:'Nasi goreng, elevated in craft',di:'Nasi goreng, naik kelas lewat craft',k:'Campaign',ki:'Kampanye',tools:[],c:'c-film',h:'<i></i><i></i><i></i><i></i>'},
+  {s:'golden-grain',t:'The Golden Grain',d:'Nasi goreng, elevated in craft',di:'Nasi goreng, naik kelas lewat craft',k:'Campaign',ki:'Kampanye',tools:[],c:'c-photo',h:'<img src="gg/cover.jpg" alt="">'},
   {s:'kafetaria',t:'Kafetaria',d:'A new F&B brand, from first tease to repeat visit',di:'Brand F&B baru, dari teaser pertama sampai kunjungan ulang',k:'Launch',ki:'Peluncuran',tools:['metaads'],c:'c-photo',h:'<img src="kaf/cover.jpg" alt="">',v:'vid/kafetaria.mp4'},
   {s:'samsara-samudra',t:'Samsara & Kayra',d:'Monthly newsletters built to push bookings, for two yachts',di:'Newsletter bulanan untuk mendorong booking, untuk dua yacht',k:'Email & collateral',ki:'Email & kolateral',tools:['brevo'],c:'c-photo',h:'<img src="vid/samsara.jpg" alt="">',v:'vid/samsara.mp4'},
-  {s:'plataran-puncak',t:'Plataran Puncak',d:'Creating early desire for a new destination',di:'Membangun rasa penasaran untuk destinasi baru',k:'Launch',ki:'Peluncuran',tools:[],c:'c-hill',h:'<i></i><i></i><i></i><u></u>'},
+  {s:'plataran-puncak',t:'Plataran Puncak',d:'Creating early desire for a new destination',di:'Membangun rasa penasaran untuk destinasi baru',k:'Launch',ki:'Peluncuran',tools:[],c:'c-photo',h:'<img src="plp/cover.jpg" alt="">',v:'vid/plataran.mp4'},
   {s:'tara',t:'Tara Jakarta',d:'A new bar, made to feel like a living room online',di:'Bar baru, dibuat terasa seperti ruang tamu di feed',k:'Social',ki:'Sosial',tools:['instagram','meta'],c:'c-photo',h:'<img src="tara/cover.jpg" alt="">'}
 ];
 $('#grid').innerHTML=work.map(w=>`<a class="card" href="#case-${w.s}"><div class="cover ${w.c}" aria-hidden="true">${w.v?`<video src="${w.v}" poster="${w.v.replace('.mp4','.jpg')}" autoplay muted loop playsinline preload="metadata"></video>`:w.h}</div>
@@ -689,7 +697,9 @@ const CASES={
     pull:'Familiar in memory, elevated in craft.',
     result:'Add the outcome here: what changed for the dish, the restaurant or the hotel.',
     slots:['e.g. views across the series','e.g. orders of the dish','e.g. reach or saves'],
-    shots:['Opening film still','Episode 1','Episode 2','Episode 3, the dish']},
+    films:[{src:'vid/golden-grain-ep1.mp4',poster:'vid/golden-grain-ep1.jpg',cap:'Episode 1: Oxtail'},{src:'vid/golden-grain-ep2.mp4',poster:'vid/golden-grain-ep2.jpg',cap:'Episode 2: Kambing'}],
+    filmTitle:'The episodes',
+    shots:[]},
   kafetaria:{client:'Kafetaria, Syah Establishments',role:'Strategic Marketing Lead: go-to-market, paid media, PR, KOL, budget, guest journey',year:'2025',
     prob:['A new F&B brand with no audience yet.','It had to be known before opening day, full on opening day, and worth coming back to after.'],
     steps:[['Pre-launch','Defined positioning and the campaign story, built the content calendar and audience, and split budget across digital and physical.'],
@@ -750,7 +760,8 @@ const CASES={
     pull:'Give people something to take part in, and they’ll tell the story for you.',
     result:'Add the outcome here: attendance, coverage, content created by guests.',
     slots:['e.g. soft-opening attendance','e.g. media pieces','e.g. guest posts'],
-    shots:['Soft opening film still','On-ground guest experience','The story behind Plataran','Photography workshop with SweetEscape']}
+    film:{src:'vid/plataran-film.mp4',poster:'vid/plataran-film.jpg',cap:'The soft opening film, 2 minutes. Sound on.',wide:true},
+    shots:[]}
 };
 const home=$('#home'), caseEl=$('#case');
 let lenis=null;
@@ -793,16 +804,15 @@ function renderCase(slug){
   ${c.feed?feedHTML(c.feed):''}
   ${c.quotes?`<section class="c-sec"><h2>Captions</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
   ${c.collateral?collateralHTML(c.collateral):''}
-  ${c.film?`<section class="c-sec film"><h2>The film</h2><div><video src="${c.film.src}" poster="${c.film.poster}" controls playsinline preload="none"></video><p class="film-cap">${c.film.cap}</p></div></section>`:''}
+  ${(c.films||c.film)?`<section class="c-sec film"><h2>${c.filmTitle||'The film'}</h2><div class="films">${(c.films||[c.film]).map(f=>`<figure class="${f.wide?'wide':''}"><video src="${f.src}" poster="${f.poster}" controls playsinline preload="none"></video><figcaption class="film-cap">${f.cap}</figcaption></figure>`).join('')}</div></section>`:''}
   ${c.shots.length?'':'<!--'}<div class="shots">${c.shots.map((t,j)=>Array.isArray(t)?`<figure class="shot ph ${t[2]||''}"><img src="${t[0]}" alt="${t[1]}" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`:`<div class="shot${j===3?' wide':''}">Photo: ${t}</div>`).join('')}</div>${c.shots.length?'':'-->'}
   <blockquote class="c-pull">${c.pull}</blockquote>
-  <section class="c-sec"><h2>The result</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>
+  ${(c.stats||!/^Add the outcome/.test(c.result))?`<section class="c-sec"><h2>The result</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>`:''}
   ${c.part2?`<section class="part2"><div class="p2-kick">Part two</div><h2 class="p2-title">${c.part2.title}</h2></section>
   <section class="c-sec"><h2>The prob</h2><div><p>${c.part2.prob}</p></div></section>
   <section class="c-sec"><h2>The approach</h2><div class="steps">${c.part2.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
   ${mailsHTML(c.part2.mails,'Kayra Phinisi: the issues')}
   <section class="c-sec"><h2>The result</h2><div><p>${c.part2.result}</p>${statHTML(c.part2.stats,1,c.part2.note)}<p class="c-nextstep">${c.part2.next}</p></div></section>`:''}
-  <p class="sample">${c.mails?'Numbers from Brevo reports; enquiry count still to add.':'Written from your portfolio deck. Covers and photos are placeholders; pull lines and result slots are yours to confirm.'}</p>
   <a class="c-next" href="#case-${nx.s}"><small>Next project</small><b>${nx.t}&nbsp;→</b></a></div>`;
 }
 /* result stat slider */
