@@ -260,16 +260,14 @@ html{overflow-x:clip}
 .c-sec p{margin:0 0 1em;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:60ch}
 /* the prob: first line reads as a headline */
 .prob .lead{font:500 clamp(26px,3vw,40px)/1.15 Outfit,sans-serif;letter-spacing:-.02em;max-width:22ch;margin-bottom:.7em}
-/* the approach: a vertical timeline, dots in terracotta */
-.steps{position:relative;display:grid;gap:clamp(26px,3vw,40px);padding-left:44px}
-.steps::before{content:"";position:absolute;left:11px;top:12px;bottom:12px;width:1px;background:var(--line)}
-.steps div{position:relative;display:grid;gap:6px}
-.steps div::before{content:"";position:absolute;left:-44px;top:3px;width:23px;height:23px;border-radius:50%;background:var(--bg);border:1px solid var(--terra);box-sizing:border-box}
-.steps div::after{content:"";position:absolute;left:-37px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--terra);transform:scale(0);transition:transform .5s cubic-bezier(.2,.8,.2,1) .15s}
-.steps div.seen::after{transform:scale(1)}
-.steps i{font-style:normal;font-size:13px;color:var(--terra);letter-spacing:.04em}
-.steps b{font:600 clamp(20px,1.9vw,26px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
-.steps span{color:var(--mute);font-size:17px;line-height:1.55;max-width:58ch}
+/* the approach: numbered columns across the full width */
+.c-sec.wide{grid-template-columns:1fr}
+.c-sec.wide h2{position:static}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(20px,2.4vw,36px)}
+.steps div{display:grid;align-content:start;gap:8px;padding-top:18px;border-top:2px solid var(--ink)}
+.steps i{font:600 clamp(40px,4vw,56px)/1 Outfit,sans-serif;font-style:normal;color:var(--terra);letter-spacing:-.03em;margin-bottom:6px}
+.steps b{font:600 clamp(19px,1.6vw,22px)/1.2 Outfit,sans-serif;letter-spacing:-.01em}
+.steps span{color:var(--mute);font-size:16px;line-height:1.55}
 @media(max-width:700px){.c-sec{grid-template-columns:1fr}.c-sec h2{position:static}}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);padding-bottom:clamp(24px,4vw,48px)}
 .shot{aspect-ratio:4/5;background:var(--card);border-radius:6px;display:grid;place-items:center;padding:20px;text-align:center;font-size:14px;color:var(--mute)}
@@ -885,7 +883,6 @@ function caseFor(slug){
   if(o.shotCaps) c.shots=en.shots.map((t,i)=>Array.isArray(t)?[t[0],o.shotCaps[i]??t[1],t[2]]:t);
   return c }
 
-const stepIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); stepIO.unobserve(e.target) } }),{rootMargin:'0px 0px -25% 0px'});
 function renderCase(slug){
   const i=work.findIndex(w=>w.s===slug), w=work[i], c=caseFor(slug), L=cu(), nx=work[(i+1)%work.length]; window.__stats=[c.stats||null,(c.part2&&c.part2.stats)||null]; window.__feed=c.feed||null;
   caseEl.innerHTML=`<div class="c-full in"><div class="cover ${w.c}" aria-hidden="true">${w.v?`<video src="${w.v}" poster="${w.v.replace('.mp4','.jpg')}" autoplay muted loop playsinline preload="auto"></video>`:w.h}</div><div class="c-scrim"></div>
@@ -895,7 +892,7 @@ function renderCase(slug){
   <div class="c-meta"><div><small>${L.client}</small>${c.client}</div><div><small>${L.role}</small>${c.role}</div>
     <div><small>${L.year}</small>${c.year}</div><div><small>${L.tools}</small><div class="tools">${w.tools.length?w.tools.map(tool).join(''):`<span class="tool"><span>${L.confirm}</span></span>`}</div></div></div>
   <section class="c-sec"><h2>${L.prob}</h2><div class="prob">${c.prob.map((t,j)=>`<p${j?'':' class="lead"'}>${t}</p>`).join('')}</div></section>
-  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  <section class="c-sec wide"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
   ${c.mails?mailsHTML(c.mails,c.mailsTitle||L.issues):''}
   ${c.feed?feedHTML(c.feed):''}
   ${c.quotes?`<section class="c-sec"><h2>${L.captions}</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
@@ -906,14 +903,13 @@ function renderCase(slug){
   ${(c.stats||!/^Add the outcome/.test(c.result))?`<section class="c-sec"><h2>${L.result}</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>`:''}
   ${c.part2?`<section class="part2"><div class="p2-kick">${L.part2}</div><h2 class="p2-title">${c.part2.title}</h2></section>
   <section class="c-sec"><h2>${L.prob}</h2><div class="prob"><p class="lead">${c.part2.prob}</p></div></section>
-  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.part2.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  <section class="c-sec wide"><h2>${L.approach}</h2><div class="steps">${c.part2.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
   ${mailsHTML(c.part2.mails,c.part2.mailsTitle||'Kayra Phinisi: the issues')}
   <section class="c-sec"><h2>${L.result}</h2><div><p>${c.part2.result}</p>${statHTML(c.part2.stats,1,c.part2.note)}<p class="c-nextstep">${c.part2.next}</p></div></section>`:''}
   <a class="c-next" href="#case-${nx.s}"><small class="c-next-k">${L.next}</small>
     <span class="nx-card"><span class="nx-img ${nx.c}" aria-hidden="true">${nx.h}</span><span class="nx-scrim"></span>
       <span class="nx-txt"><span class="nx-tag">${LANG==='id'?nx.ki:nx.k}</span><b>${nx.t}</b><span class="nx-d">${LANG==='id'?nx.di:nx.d}</span></span>
       <span class="nx-go" aria-hidden="true">→</span></span></a></div>`;
-  caseEl.querySelectorAll('.steps div').forEach(d=>stepIO.observe(d));
 }
 /* result stat slider */
 caseEl.addEventListener('click',e=>{ const b=e.target.closest('.sprev,.snext'); if(!b||!window.__stats) return;
