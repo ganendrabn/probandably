@@ -267,7 +267,7 @@ html{overflow-x:clip}
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);padding-bottom:clamp(24px,4vw,48px)}
 .shot{aspect-ratio:4/5;background:var(--card);border-radius:6px;display:grid;place-items:center;padding:20px;text-align:center;font-size:14px;color:var(--mute)}
 .shot.wide{grid-column:1/-1;aspect-ratio:16/9}
-.films{display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,24px)}.films figure{margin:0;width:min(100%,300px)}.films figure.wide{width:100%}
+.films{display:flex;flex-wrap:wrap;gap:clamp(14px,2vw,24px)}.films figure{margin:0;width:min(100%,300px)}.films figure.wide{width:100%}.film-credit{width:100%;margin:0!important}
 .film video{display:block;width:100%;aspect-ratio:9/16;border-radius:14px;background:#111;object-fit:cover}.films figure.wide video{aspect-ratio:16/9}
 .film-cap{font-size:14px!important;color:var(--mute);margin-top:12px!important}
 .shot.ph{margin:0;padding:0;display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background:var(--card)}
@@ -698,7 +698,7 @@ const CASES={
     result:'Add the outcome here: what changed for the dish, the restaurant or the hotel.',
     slots:['e.g. views across the series','e.g. orders of the dish','e.g. reach or saves'],
     films:[{src:'vid/golden-grain-ep1.mp4',poster:'vid/golden-grain-ep1.jpg',cap:'Episode 1: Oxtail'},{src:'vid/golden-grain-ep2.mp4',poster:'vid/golden-grain-ep2.jpg',cap:'Episode 2: Kambing'}],
-    filmTitle:'The episodes',
+    filmTitle:'The episodes',filmCredit:'Film by Samali Brothers. Creative and production by the hotel’s team; my part was the campaign concept.',
     shots:[]},
   kafetaria:{client:'Kafetaria, Syah Establishments',role:'Strategic Marketing Lead: go-to-market, paid media, PR, KOL, budget, guest journey',year:'2025',
     prob:['A new F&B brand with no audience yet.','It had to be known before opening day, full on opening day, and worth coming back to after.'],
@@ -804,7 +804,7 @@ function renderCase(slug){
   ${c.feed?feedHTML(c.feed):''}
   ${c.quotes?`<section class="c-sec"><h2>Captions</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
   ${c.collateral?collateralHTML(c.collateral):''}
-  ${(c.films||c.film)?`<section class="c-sec film"><h2>${c.filmTitle||'The film'}</h2><div class="films">${(c.films||[c.film]).map(f=>`<figure class="${f.wide?'wide':''}"><video src="${f.src}" poster="${f.poster}" controls playsinline preload="none"></video><figcaption class="film-cap">${f.cap}</figcaption></figure>`).join('')}</div></section>`:''}
+  ${(c.films||c.film)?`<section class="c-sec film"><h2>${c.filmTitle||'The film'}</h2><div class="films">${(c.films||[c.film]).map(f=>`<figure class="${f.wide?'wide':''}"><video src="${f.src}" poster="${f.poster}" controls playsinline preload="none"></video><figcaption class="film-cap">${f.cap}</figcaption></figure>`).join('')}${c.filmCredit?`<p class="film-cap film-credit">${c.filmCredit}</p>`:''}</div></section>`:''}
   ${c.shots.length?'':'<!--'}<div class="shots">${c.shots.map((t,j)=>Array.isArray(t)?`<figure class="shot ph ${t[2]||''}"><img src="${t[0]}" alt="${t[1]}" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`:`<div class="shot${j===3?' wide':''}">Photo: ${t}</div>`).join('')}</div>${c.shots.length?'':'-->'}
   <blockquote class="c-pull">${c.pull}</blockquote>
   ${(c.stats||!/^Add the outcome/.test(c.result))?`<section class="c-sec"><h2>The result</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>`:''}
