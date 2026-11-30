@@ -770,50 +770,127 @@ function enter(el){ el.classList.remove('enter'); void el.offsetWidth; if(!reduc
 function mailsHTML(list,title){ return `<section class="mails"><div class="mails-head"><h2>${title}</h2>
     <div class="mnav"><span class="mcount">01 / ${String(list.length).padStart(2,'0')}</span><button type="button" class="mprev" aria-label="Previous">←</button><button type="button" class="mnext" aria-label="Next">→</button></div></div>
     <div class="mrow" tabindex="0">${list.map(([f,m,sub])=>`<figure class="mail"><div class="phone"><img src="nl/${f}.jpg" alt="${sub} newsletter" loading="lazy" draggable="false"></div><figcaption><small>${m}</small>${sub}</figcaption></figure>`).join('')}</div>
-    <p class="mhint"><span class="hint-f">Drag or use the arrows · hover a phone to read</span><span class="hint-c">Swipe for more · scroll inside to read</span></p></section>` }
+    <p class="mhint"><span class="hint-f">${cu().mhintf}</span><span class="hint-c">${cu().mhintc}</span></p></section>` }
 function statHTML(st,k,note){ return `<div class="stat" data-i="0" data-k="${k}">
       <div class="stat-top"><span class="stat-n">01 / ${String(st.length).padStart(2,'0')}</span><span><button type="button" class="sprev" aria-label="Previous">←</button><button type="button" class="snext" aria-label="Next">→</button></span></div>
       <div class="stat-v">${st[0][0]}</div><div class="stat-c">${st[0][1]}</div></div><p class="stat-note">${note||''}</p>` }
 function feedHTML(f){ return `<section class="feed"><div class="ig">
     <div class="ig-head"><div class="ig-av">tara</div><div><b>tarajakarta</b><div class="ig-st"><span><b>91</b> posts</span><span><b>8,581</b> followers</span></div><div class="ig-bio">modern asian living room · a communal bar · walk-ins only</div></div></div>
     <div class="ig-grid">${f.map(([img,cap,likes],i)=>`<button type="button" class="ig-t" data-f="${i}"><img src="tara/${img}.jpg" alt="" loading="lazy"><span>♥ ${likes}</span></button>`).join('')}</div></div>
-    <p class="stat-note">Selected posts. Click one to read the caption.</p></section>` }
+    <p class="stat-note">${cu().feednote}</p></section>` }
 function collateralHTML(c){ const ch=c.chapters, th=[]; for(let i=1;i<=c.pages;i++) th.push(i);
   const fx=[]; for(let i=1;i<=c.facts;i++) fx.push(i);
-  return `<section class="coll"><div class="mails-head"><h2>The brochure</h2><span class="bk-credit">Copy &amp; direction</span><span class="mcount bcount">01 / ${c.pages}</span></div>
+  return `<section class="coll"><div class="mails-head"><h2>${cu().brochure}</h2><span class="bk-credit">${cu().credit}</span><span class="mcount bcount">01 / ${c.pages}</span></div>
     <div class="bk" data-p="1" data-n="${c.pages}">
       <div class="bk-stage"><button type="button" class="bk-arrow bk-prev" aria-label="Previous spread">←</button>
         <img class="bk-img" src="br/b01.jpg" alt="Samsara Samudra brochure, spread 1"><button type="button" class="bk-arrow bk-next" aria-label="Next spread">→</button></div>
       <div class="ms-tabs bk-tabs">${ch.map(([n,a,b],i)=>`<button type="button" class="ms-tab bk-tab${i?'':' on'}" data-a="${a}" data-b="${b}"><i><u></u></i><span><em>${String(i+1).padStart(2,'0')}</em>${n}</span></button>`).join('')}</div>
       <div class="bk-thumbs">${th.map(i=>`<button type="button" class="bk-th${i===1?' on':''}" data-p="${i}" aria-label="Spread ${i}"><img src="br/t${String(i).padStart(2,'0')}.jpg" alt="" loading="lazy"></button>`).join('')}</div>
     </div>
-    <div class="fact"><div class="fact-copy"><h2>The fact sheet</h2><p>Eight pages for the sales team: the yacht at a glance, cabins, inclusions and specs, built to answer an enquiry in one send.</p><span class="mhint"><span class="hint-f">Hover to fan out · click a page to open it</span><span class="hint-c">Tap a page to open it</span></span></div>
+    <div class="fact"><div class="fact-copy"><h2>${cu().fact}</h2><p>${cu().factp}</p><span class="mhint"><span class="hint-f">${cu().hintf}</span><span class="hint-c">${cu().hintc}</span></span></div>
       <div class="fan">${fx.map(i=>`<button type="button" class="fan-p" style="--k:${i-1};--n:${c.facts}" data-f="${i}"><img src="br/f${String(i).padStart(2,'0')}.jpg" alt="Fact sheet page ${i}" loading="lazy"></button>`).join('')}</div></div>
   </section>` }
+
+/* case-page labels and Indonesian case copy (Tara captions, email titles and brochure chapters stay as published) */
+const CU={en:{back:'← All work',client:'Client',role:'Role',year:'Year',tools:'Tools',confirm:'To confirm',prob:'The prob',approach:'The approach',captions:'Captions',film:'The film',result:'The result',part2:'Part two',next:'Next project',issues:'The issues',brochure:'The brochure',credit:'Copy &amp; direction',fact:'The fact sheet',
+    factp:'Eight pages for the sales team: the yacht at a glance, cabins, inclusions and specs, built to answer an enquiry in one send.',hintf:'Hover to fan out · click a page to open it',hintc:'Tap a page to open it',feednote:'Selected posts. Click one to read the caption.',
+    mhintf:'Drag or use the arrows · hover a phone to read',mhintc:'Swipe for more · scroll inside to read'},
+  id:{back:'← Semua kerjaan',client:'Klien',role:'Peran',year:'Tahun',tools:'Tools',confirm:'Belum dikonfirmasi',prob:'Prob-nya',approach:'Caranya',captions:'Caption',film:'Filmnya',result:'Hasilnya',part2:'Bagian dua',next:'Project berikutnya',issues:'Edisi-edisinya',brochure:'Brosurnya',credit:'Copy &amp; arahan',fact:'Fact sheet',
+    factp:'Delapan halaman buat tim sales: kapalnya sekilas, kabin, yang udah termasuk, dan spesifikasinya. Cukup sekali kirim buat jawab inquiry.',hintf:'Hover buat dibuka · klik halaman buat lihat',hintc:'Tap halaman buat lihat',feednote:'Beberapa post pilihan. Klik buat baca caption-nya.',
+    mhintf:'Geser atau pakai panah · hover HP-nya buat baca',mhintc:'Swipe buat lihat yang lain · scroll di dalam buat baca'}};
+const cu=()=>CU[LANG]||CU.en;
+const CASES_ID={
+  'golden-grain':{role:'Konsep: ide kampanye dan kerangkanya. Produksinya dipegang tim setelah aku resign.',
+    prob:['Semua orang Indonesia udah makan nasi goreng nggak kehitung berapa kali.','Tugasnya: bikin nasi goreng The Gunawarman jadi menu yang langsung keinget kalau orang ngomongin hotelnya.'],
+    steps:[['Satu film pembuka, tiga episode','Aku susun kerangka serinya: satu film buat buka, lalu tiga episode, masing-masing dipandu chef.'],
+      ['Wajah yang udah dikenal','Aku usulin ngajak Iyas Lawrence, biar serinya kerasa kayak ngobrol, bukan iklan hotel.'],
+      ['Satu menu buat satu hotel','Kalau nasi gorengnya seenak ini, bagian lain hotelnya pasti juga.']],
+    pull:'Semua orang tahu nasi goreng. Justru itu intinya.',
+    filmTitle:'Episodenya',filmCaps:['Episode 1: Buntut','Episode 2: Kambing'],
+    filmCredit:'Film oleh Samali Brothers. Kreatif dan produksinya dari tim hotel; bagianku konsep kampanyenya.'},
+  kafetaria:{role:'Strategic Marketing Lead: rencana launching, iklan berbayar, PR, KOL, budget, hari pembukaan',
+    prob:['Restoran baru yang belum ada yang kenal.','Harus udah diomongin orang sebelum buka, penuh pas hari pembukaan, dan punya alasan buat didatengin lagi minggu depannya.'],
+    steps:[['Sebelum buka','Nentuin positioning dan ceritanya, nyusun kalender konten, ngebangun audiens, dan bagi budget antara online dan offline.'],
+      ['Hari pembukaan','Jalanin Meta Ads dan konten launching, ngurus media, KOL, dan undangan, plus ngerancang apa aja yang dialamin tamu di hari H.'],
+      ['Setelahnya','Tetap posting setelah buka, kasih alasan buat tamu pertama balik lagi, dan nyesuaiin rencana dari yang terbukti jalan.']],
+    pull:'Hari pembukaan itu baru setengah jalan.',
+    filmCaps:['Film grand opening, 74 detik. Nyalain suaranya.'],
+    shotCaps:['Grand opening: komunitas lari mulai dari tangga depan','Ruangannya, sebelum rame','Malam grand opening, penuh']},
+  'samsara-samudra':{role:'Strategi newsletter, copy, desain, dan bersihin database. Copy dan arahan buat brosur sales',
+    prob:['Samsara Samudra butuh newsletter bulanan yang jualan: private charter dan shared voyage, buat pasar internasional.',
+      'Database-nya dari tim lain. Kiriman pertama di Agustus langsung mentok: 17,4% alamat hard bounce, dan cuma 71% email yang beneran nyampe.'],
+    steps:[['Bersihin list dulu','Habis kiriman Agustus, aku cek hard bounce-nya dan filter database sebelum campaign berikutnya. Copy sebagus apa pun nggak bisa jualan ke inbox yang nggak ada.'],
+      ['Satu tampilan, tiap bulan','Layout, warna, dan font yang sama tiap kali, jadi orang langsung tahu ini Samsara sebelum baca. Cream buat cerita, hijau tua buat detail.'],
+      ['Satu alasan booking per edisi','Tiap email fokus ke satu hal: gratis malam kelima, Raja Ampat di Februari, atau musim 2027.'],
+      ['Bahan buat tim sales','Nulis copy dan ngasih arahan buat brosur dan fact sheet, biar tim sales punya sesuatu yang bagus buat dikirim tiap ada inquiry.']],
+    mailsTitle:'Samsara Samudra: edisi-edisinya',
+    pull:'Email secantik apa pun nggak ada gunanya kalau masuk spam.',
+    result:'Begitu list-nya bersih, emailnya mulai nyampe, dan terus nyampe: empat kiriman berturut-turut dengan delivery di atas 85%.',
+    stats:[['0,02%','Hard bounce di November, turun dari 17,4% di Agustus'],['86%','Email yang nyampe, naik dari 71%'],['~30%','Rata-rata open rate September sampai November'],
+      ['0,47%','Unsubscribe, turun dari 1,25%'],['2–3','Inquiry charter yang datang dari newsletter, menurut tim sales']],
+    note:'Laporan campaign Brevo, Agustus–November 2026. Open rate termasuk open dari Apple Mail Privacy Protection.',
+    next:'Berikutnya: keluarin alamat yang terus-terusan soft bounce (~14% per kiriman), dan kasih satu CTA utama per email, bukan empat.',
+    part2:{title:'Kayra Phinisi: list kecil, tapi tepat sasaran',
+      prob:'Masalah Kayra kebalikannya. Database-nya nggak kotor, cuma kecil: 110 kontak di kiriman pertama bulan Mei.',
+      steps:[['Sistem yang sama, warnanya sendiri','Struktur Samsara, dibikin ulang pakai navy khas Kayra: satu hero, satu cerita, satu penawaran per edisi.'],
+        ['Kirim ke yang udah nanya','Di November, kirimannya ke list leads 2027, orang-orang yang udah nunjukin minat, bukan ke semua kontak.']],
+      result:'Kiriman November yang lebih terarah jadi yang terbaik tahun ini di semua angka engagement.',
+      stats:[['35,2%','Open rate November, naik dari 24,8% di kiriman pertama'],['8,1%','Click-through rate November'],['23%','Dari yang buka, segini yang lanjut klik']],
+      note:'Laporan campaign Brevo, Mei–November 2026. Angka klik Agustus yang kegelembung karena bot nggak dihitung.',
+      next:'Berikutnya: unsubscribe masih di atas 2% di kiriman yang lebih besar. Buat list yang lebih luas, emailnya lebih jarang dan waktunya lebih pas.',
+      mailsTitle:'Kayra Phinisi: edisi-edisinya'}},
+  tara:{role:'Strategi marketing, lalu sosmed dan digital (remote dari Bali)',year:'Jan 2026 – sekarang',
+    prob:['Tara itu bar koktail komunal yang baru buka di Senopati, salah satu jalan paling rame buat bar di Jakarta, dan hampir nggak ada yang tahu.','Pertama, orang harus tahu dulu Tara ada. Habis itu, feed-nya harus bikin orang pengen mampir.'],
+    steps:[['Strategi dulu','Aku mulai sebagai marketing strategist: positioning (ruang tamu Asia yang modern, bar komunal) dan content pillar buat feed-nya.'],
+      ['Foto yang kerasa kayak ruangannya','Lampu hangat yang redup, bar-nya, orang-orangnya, minumannya. Tiap post harus kelihatan kayak malam yang seru di sana.'],
+      ['Caption kayak tuan rumah','Pendek, huruf kecil semua, ditulis kayak tuan rumah ngobrol sama langganannya.'],
+      ['Dari Bali','Pas pindah ke Bali, aku tetap pegang sosmed dan digital Tara dari jauh.']],
+    pull:'Kalau feed-nya kelihatan kayak ruangannya, orang bakal datang buat lihat ruangannya.',
+    result:'Dari 900 followers di Januari jadi 8,5K di November. Sebagian lonjakannya datang dari tamu sendiri: ada yang suka sama bar-nya terus posting di Threads tanpa diminta, dan feed-nya bikin orang-orang yang datang dari situ betah.',
+    stats:[['900 → 8,5K','Followers Instagram, Januari sampai November 2026'],['~9,5×','Pertumbuhan followers dalam sebelas bulan'],['533','Likes di reel cerita brand, paling banyak di feed']],
+    note:'Angka awal dari Januari 2026; angka sekarang dari profil publik, November 2026. Post Threads itu murni dari tamu, bukan berbayar atau diatur.'},
+  'plataran-puncak':{role:'Campaign, PR, media dan undangan VIP, plus soft opening-nya sendiri',
+    prob:['Plataran mau buka tempat baru di Puncak.','Orang perlu dengar soal ini, datang ke soft opening, dan ngomongin setelahnya.'],
+    steps:[['Kesan pertama','Film sebelum launching yang nunjukin tempatnya, suasananya, dan rasanya nginep di sana.'],
+      ['Sesuatu buat diikutin','Media, VIP, KOL, dan komunitas lokal datang ke soft opening sebagai tamu, dan pulang bawa cerita sendiri.'],
+      ['Setelah opening','Video tentang orang-orang di balik Plataran dan kenapa mereka bikin tempat ini, biar campaign-nya terus jalan.'],
+      ['Workshop foto','Bareng SweetEscape: photo walk keliling properti, sesi storytelling, dan live shoot. Tamu pulang bawa foto yang pengen mereka posting.']],
+    pull:'Kasih orang sesuatu buat dilakuin, nanti mereka yang nyeritain.',
+    filmCaps:['Film soft opening, 2 menit. Nyalain suaranya.']}
+};
+/* merge Indonesian copy over the English case, keeping media and numbers in place */
+function caseFor(slug){
+  const en={...TEMPLATE,...(CASES[slug]||{})}; if(LANG!=='id'||!CASES_ID[slug]) return en;
+  const o=CASES_ID[slug], c={...en,...o};
+  if(en.part2) c.part2={...en.part2,...(o.part2||{})};
+  if(o.filmCaps){ if(en.films) c.films=en.films.map((f,i)=>({...f,cap:o.filmCaps[i]??f.cap})); if(en.film) c.film={...en.film,cap:o.filmCaps[0]??en.film.cap} }
+  if(o.shotCaps) c.shots=en.shots.map((t,i)=>Array.isArray(t)?[t[0],o.shotCaps[i]??t[1],t[2]]:t);
+  return c }
+
 function renderCase(slug){
-  const i=work.findIndex(w=>w.s===slug), w=work[i], c={...TEMPLATE,...(CASES[slug]||{})}, nx=work[(i+1)%work.length]; window.__stats=[c.stats||null,(c.part2&&c.part2.stats)||null]; window.__feed=c.feed||null;
+  const i=work.findIndex(w=>w.s===slug), w=work[i], c=caseFor(slug), L=cu(), nx=work[(i+1)%work.length]; window.__stats=[c.stats||null,(c.part2&&c.part2.stats)||null]; window.__feed=c.feed||null;
   caseEl.innerHTML=`<div class="c-full in"><div class="cover ${w.c}" aria-hidden="true">${w.v?`<video src="${w.v}" poster="${w.v.replace('.mp4','.jpg')}" autoplay muted loop playsinline preload="auto"></video>`:w.h}</div><div class="c-scrim"></div>
-    <h1>${w.t}</h1><span class="c-corner l">${w.k}</span><span class="c-corner r">${c.year}</span></div>
-  <div class="case-in"><a class="back" href="#work">← All work</a>
-  <div class="c-head"><p class="c-sub">${w.d}</p></div>
-  <div class="c-meta"><div><small>Client</small>${c.client}</div><div><small>Role</small>${c.role}</div>
-    <div><small>Year</small>${c.year}</div><div><small>Tools</small><div class="tools">${w.tools.length?w.tools.map(tool).join(''):'<span class="tool"><span>To confirm</span></span>'}</div></div></div>
-  <section class="c-sec"><h2>The prob</h2><div>${c.prob.map(t=>`<p>${t}</p>`).join('')}</div></section>
-  <section class="c-sec"><h2>The approach</h2><div class="steps">${c.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
-  ${c.mails?mailsHTML(c.mails,c.mailsTitle||'The issues'):''}
+    <h1>${w.t}</h1><span class="c-corner l">${LANG==='id'?w.ki:w.k}</span><span class="c-corner r">${c.year}</span></div>
+  <div class="case-in"><a class="back" href="#work">${L.back}</a>
+  <div class="c-head"><p class="c-sub">${LANG==='id'?w.di:w.d}</p></div>
+  <div class="c-meta"><div><small>${L.client}</small>${c.client}</div><div><small>${L.role}</small>${c.role}</div>
+    <div><small>${L.year}</small>${c.year}</div><div><small>${L.tools}</small><div class="tools">${w.tools.length?w.tools.map(tool).join(''):`<span class="tool"><span>${L.confirm}</span></span>`}</div></div></div>
+  <section class="c-sec"><h2>${L.prob}</h2><div>${c.prob.map(t=>`<p>${t}</p>`).join('')}</div></section>
+  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  ${c.mails?mailsHTML(c.mails,c.mailsTitle||L.issues):''}
   ${c.feed?feedHTML(c.feed):''}
-  ${c.quotes?`<section class="c-sec"><h2>Captions</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
+  ${c.quotes?`<section class="c-sec"><h2>${L.captions}</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
   ${c.collateral?collateralHTML(c.collateral):''}
-  ${(c.films||c.film)?`<section class="c-sec film"><h2>${c.filmTitle||'The film'}</h2><div class="films">${(c.films||[c.film]).map(f=>`<figure class="${f.wide?'wide':''}"><video src="${f.src}" poster="${f.poster}" controls playsinline preload="none"></video><figcaption class="film-cap">${f.cap}</figcaption></figure>`).join('')}${c.filmCredit?`<p class="film-cap film-credit">${c.filmCredit}</p>`:''}</div></section>`:''}
+  ${(c.films||c.film)?`<section class="c-sec film"><h2>${c.filmTitle||L.film}</h2><div class="films">${(c.films||[c.film]).map(f=>`<figure class="${f.wide?'wide':''}"><video src="${f.src}" poster="${f.poster}" controls playsinline preload="none"></video><figcaption class="film-cap">${f.cap}</figcaption></figure>`).join('')}${c.filmCredit?`<p class="film-cap film-credit">${c.filmCredit}</p>`:''}</div></section>`:''}
   ${c.shots.length?'':'<!--'}<div class="shots">${c.shots.map((t,j)=>Array.isArray(t)?`<figure class="shot ph ${t[2]||''}"><img src="${t[0]}" alt="${t[1]}" loading="lazy"><figcaption>${t[1]}</figcaption></figure>`:`<div class="shot${j===3?' wide':''}">Photo: ${t}</div>`).join('')}</div>${c.shots.length?'':'-->'}
   <blockquote class="c-pull">${c.pull}</blockquote>
-  ${(c.stats||!/^Add the outcome/.test(c.result))?`<section class="c-sec"><h2>The result</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>`:''}
-  ${c.part2?`<section class="part2"><div class="p2-kick">Part two</div><h2 class="p2-title">${c.part2.title}</h2></section>
-  <section class="c-sec"><h2>The prob</h2><div><p>${c.part2.prob}</p></div></section>
-  <section class="c-sec"><h2>The approach</h2><div class="steps">${c.part2.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
-  ${mailsHTML(c.part2.mails,'Kayra Phinisi: the issues')}
-  <section class="c-sec"><h2>The result</h2><div><p>${c.part2.result}</p>${statHTML(c.part2.stats,1,c.part2.note)}<p class="c-nextstep">${c.part2.next}</p></div></section>`:''}
-  <a class="c-next" href="#case-${nx.s}"><small>Next project</small><b>${nx.t}&nbsp;→</b></a></div>`;
+  ${(c.stats||!/^Add the outcome/.test(c.result))?`<section class="c-sec"><h2>${L.result}</h2><div><p>${c.result}</p>${c.stats?statHTML(c.stats,0,c.note):`<div class="slots">${c.slots.map(t=>`<div class="slot"><b>—</b>${t}</div>`).join('')}</div>`}${c.next?`<p class="c-nextstep">${c.next}</p>`:''}</div></section>`:''}
+  ${c.part2?`<section class="part2"><div class="p2-kick">${L.part2}</div><h2 class="p2-title">${c.part2.title}</h2></section>
+  <section class="c-sec"><h2>${L.prob}</h2><div><p>${c.part2.prob}</p></div></section>
+  <section class="c-sec"><h2>${L.approach}</h2><div class="steps">${c.part2.steps.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  ${mailsHTML(c.part2.mails,c.part2.mailsTitle||'Kayra Phinisi: the issues')}
+  <section class="c-sec"><h2>${L.result}</h2><div><p>${c.part2.result}</p>${statHTML(c.part2.stats,1,c.part2.note)}<p class="c-nextstep">${c.part2.next}</p></div></section>`:''}
+  <a class="c-next" href="#case-${nx.s}"><small>${L.next}</small><b>${nx.t}&nbsp;→</b></a></div>`;
 }
 /* result stat slider */
 caseEl.addEventListener('click',e=>{ const b=e.target.closest('.sprev,.snext'); if(!b||!window.__stats) return;
@@ -1014,7 +1091,9 @@ function setLang(l){ LANG=l; document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(el=>{ const k=el.dataset.i; el.textContent=(l==='en'?EN:T[l])[k]??EN[k] });
   document.querySelectorAll('[data-wd]').forEach(el=>{ const w=work.find(x=>x.s===el.dataset.wd); el.textContent=l==='id'?w.di:w.d });
   document.querySelectorAll('[data-wk]').forEach(el=>{ const w=work.find(x=>x.s===el.dataset.wk); el.textContent=l==='id'?w.ki:w.k });
-  buildNote(NOTE[l]); shown=-1; onScroll();
+  buildNote(NOTE[l]); shown=-1;
+  if(!caseEl.hidden){ const m=location.hash.match(/^#case-(.+)$/); if(m){ const y=scrollY; window.__zoomed=true; renderCase(m[1]); scrollTo(0,y); if(lenis) lenis.scrollTo(y,{immediate:true}); window.__zoomed=false } }
+  onScroll();
   document.querySelectorAll('.lang button').forEach((b,i)=>{ const on=b.dataset.l===l; b.setAttribute('aria-pressed',on); if(on) $('.lang .lh').style.transform=`translateX(${i*38}px)` });
   try{ localStorage.setItem('pa-lang',l) }catch(e){}
   requestAnimationFrame(placeDot); }
