@@ -262,6 +262,7 @@ html{overflow-x:clip}
 .prob .lead{font:500 clamp(26px,3vw,40px)/1.15 Outfit,sans-serif;letter-spacing:-.02em;max-width:22ch;margin-bottom:.7em}
 /* the approach: numbered columns across the full width */
 .c-sec.wide{grid-template-columns:1fr}
+.site-link{justify-self:start;display:inline-flex;margin-top:8px;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:15px;transition:background .3s}.site-link:hover{background:var(--terra)}
 .c-sec.wide h2{position:static}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(20px,2.4vw,36px)}
 .steps div{display:grid;align-content:start;gap:8px;padding-top:18px;border-top:2px solid var(--ink)}
@@ -278,7 +279,9 @@ html{overflow-x:clip}
 .shot.ph{margin:0;padding:0;display:block;position:relative;overflow:hidden;aspect-ratio:3/2;background:var(--card)}
 .shot.ph.tall{grid-row:span 2;aspect-ratio:auto}
 .shot.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.shot.ph figcaption{text-align:left;position:absolute;left:12px;bottom:12px;right:12px;font-size:13px;color:#EFECE8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.shot.ph.nat{aspect-ratio:auto;align-self:start}.shot.ph.nat img{position:static;height:auto}
+.shot.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,rgba(0,0,0,.5),transparent);pointer-events:none}
+.shot.ph figcaption{z-index:1;text-align:left;position:absolute;left:12px;bottom:12px;right:12px;font-size:13px;color:#EFECE8;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media(pointer:fine){.shot.ph:hover img{transform:scale(1.03)}}
 @media(max-width:600px){.shots{grid-template-columns:1fr}.shot{aspect-ratio:4/3}.shot.ph.tall{grid-row:auto;aspect-ratio:4/5}}
 .c-pull{margin:0;padding:clamp(40px,7vw,100px) 0;font:600 clamp(30px,4.4vw,58px)/1.06 Outfit,sans-serif;letter-spacing:-.03em;max-width:20ch;text-wrap:balance}
@@ -689,6 +692,7 @@ const work=[
   {s:'kafetaria',t:'Kafetaria',d:'Turning The Blooms into Kafetaria',di:'Mengubah The Blooms jadi Kafetaria',k:'Rebrand',ki:'Rebrand',tools:['metaads'],c:'c-photo',h:'<img src="kaf/cover.jpg" alt="">',v:'vid/kafetaria.mp4'},
   {s:'samsara-samudra',t:'Luxury Phinisi',d:'Monthly newsletters that sell yacht trips',di:'Newsletter bulanan buat jualan trip yacht',k:'Email & collateral',ki:'Email & brosur',tools:['brevo','metaads','notion','canva'],c:'c-photo',h:'<img src="vid/samsara.jpg" alt="">',v:'vid/samsara.mp4'},
   {s:'plataran-puncak',t:'Plataran Puncak',d:'Bringing Plataran to Puncak',di:'Membawa Plataran ke Puncak',k:'Launch',ki:'Launching',tools:['metaads','notion','illustrator','indesign','premiere'],c:'c-photo',h:'<img src="plp/cover.jpg" alt="">',v:'vid/plataran.mp4'},
+  {s:'jejak-kelana-bhumi',t:'Jejak Kelana Bhumi',d:'A website for a boutique travel agent',di:'Website untuk boutique travel agent',k:'Web',ki:'Web',tools:['github','cloudflare','illustrator'],c:'c-photo',h:'<img src="jkb/cover.jpg" alt="">'},
   {s:'tara',t:'Tara Jakarta',d:'Putting a new Senopati bar on the map',di:'Bikin bar baru di Senopati dikenal',k:'Strategy',ki:'Strategi',tools:['metaads','notion','canva','illustrator'],c:'c-photo',h:'<img src="tara/cover.jpg" alt="">'}
 ];
 $('#grid').innerHTML=work.map(w=>`<a class="card" href="#case-${w.s}"><div class="cover ${w.c}" aria-hidden="true">${w.v?`<video src="${w.v}" poster="${w.v.replace('.mp4','.jpg')}" autoplay muted loop playsinline preload="metadata"></video>`:w.h}</div>
@@ -755,6 +759,15 @@ const CASES={
       next:'Next: unsubscribes above 2% on the larger sends. Fewer, better-timed emails to the wider list.'},
     collateral:{chapters:[['Cover',1,3],['The yacht',4,10],['The suites',11,17],['The experience',18,26],['Destinations',27,32]],pages:32,facts:8},
     shots:[]},
+  'jejak-kelana-bhumi':{client:'Jejak Kelana Bhumi',role:'Website design and development',year:'2026',
+    prob:['A good travel agent that was hard to find online, and harder to trust.','Jejak Kelana Bhumi is a boutique travel agent: private umrah, and private trips to Turkey, Japan, Korea, India and Russia. To win new clients it needed to show up online, and look as trustworthy as it is.'],
+    steps:[['Built for the people booking','Plain language, clear services, two languages, and every button leads straight to WhatsApp, because that’s how these clients like to ask.'],
+      ['Credentials up front','The umrah licence, business number and Siskopatuh registration sit where people look first. For umrah, that’s what decides who gets the call.'],
+      ['Domain and hosting included','Set up the domain and hosting on GitHub and Cloudflare, so the site is fast and changes go live in minutes.']],
+    pull:'For a travel agent, trust is half the product.',
+    result:'Add the outcome here.',slots:[],
+    site:'https://jejakkelanabhumi.com',
+    shots:[['jkb/hero.jpg','The opening: where they fly, on one map','wide nat'],['jkb/umrah.jpg','Umrah services, one card each','nat'],['jkb/trips.jpg','Private trips, one destination at a time','nat']]},
   'tara':{client:'Tara Jakarta, Senopati',role:'Marketing Strategist',year:'Jan 2026 – now',
     prob:['A new bar on Jakarta’s busiest bar street, and almost nobody knew it was there.','Tara is an independent communal cocktail bar on Senopati, with no group behind it. It needed people to know it existed, and people through the door.'],
     steps:[['Digital strategy','Social media, SEO and ads, planned as one thing instead of three.'],
@@ -893,7 +906,7 @@ function renderCase(slug){
   <div class="c-meta"><div><small>${L.client}</small>${c.client}</div><div><small>${L.role}</small>${c.role}</div>
     <div><small>${L.year}</small>${c.year}</div><div><small>${L.tools}</small><div class="tools">${w.tools.length?w.tools.map(tool).join(''):`<span class="tool"><span>${L.confirm}</span></span>`}</div></div></div>
   <section class="c-sec"><h2>${L.prob}</h2><div class="prob">${c.prob.map((t,j)=>`<p${j?'':' class="lead"'}>${t}</p>`).join('')}</div></section>
-  <section class="c-sec wide"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div></section>
+  <section class="c-sec wide"><h2>${L.approach}</h2><div class="steps">${c.steps.map(([b,t],j)=>`<div><i>${String(j+1).padStart(2,'0')}</i><b>${b}</b><span>${t}</span></div>`).join('')}</div>${c.site?`<a class="site-link" href="${c.site}" target="_blank" rel="noopener">Visit the live site ↗</a>`:''}</section>
   ${c.mails?mailsHTML(c.mails,c.mailsTitle||L.issues):''}
   ${c.feed?feedHTML(c.feed):''}
   ${c.quotes?`<section class="c-sec"><h2>${L.captions}</h2><div class="quotes">${c.quotes.map(q=>`<p>${q}</p>`).join('')}</div></section>`:''}
